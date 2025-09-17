@@ -1,0 +1,5 @@
+image:
+  repository: busybox
+  pullPolicy: ifNotPresent
+  tag: latest
+appMessage: "shipping Service"

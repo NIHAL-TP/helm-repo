@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{.Release.Name}}-{{ .Chart.Name }}
+    labels:
+      app: {{ .Chart.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Chart.Name }}
+  templates:
+    metadata:
+      labels:
+        app: {{ .Chart.Name }}
+    containers:
+      - name: {{ .Chart.Name }}
+        image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+        pullPolicy: {{ .Values.image.pullPolicy }}
+        command: ['sh', '-c', 'echo {{ .Values.appMessage }}; sleep 3600 ']
